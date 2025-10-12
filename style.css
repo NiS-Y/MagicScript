@@ -1,0 +1,193 @@
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --accent-color: #4895ef;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --success-color: #4cc9f0;
+    --warning-color: #f72585;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Fira Code', 'Courier New', monospace;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: #f5f7fa;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin: 0;
+    font-size: 2.2rem;
+}
+
+.editor-panel {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+}
+
+.code-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 992px) {
+    .code-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+textarea {
+    width: 100%;
+    height: 300px;
+    padding: 15px;
+    font-family: 'Fira Code', 'Courier New', monospace;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    resize: none;
+    background-color: #f8f9fa;
+    color: var(--dark-color);
+}
+
+button {
+    padding: 12px 24px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.1);
+}
+
+.output-container {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+}
+
+.tabs {
+    display: flex;
+    background-color: #e9ecef;
+    border-bottom: 1px solid #ddd;
+}
+
+.tab {
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #495057;
+    transition: all 0.3s ease;
+    border-right: 1px solid #ddd;
+}
+
+.tab:last-child {
+    border-right: none;
+}
+
+.tab:hover {
+    background-color: #dee2e6;
+    color: var(--primary-color);
+}
+
+.tab.active {
+    background-color: white;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.tab-content {
+    padding: 20px;
+    min-height: 200px;
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: white;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.token {
+    display: inline-block;
+    margin: 2px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: 'Fira Code', 'Courier New', monospace;
+}
+
+.number { background-color: #fff0f0; color: #d63384; }
+.string { background-color: #f0fff0; color: #2b8a3e; }
+.keyword { background-color: #f0f0ff; color: #3b5bdb; font-weight: bold; }
+.operator { background-color: #fff8e1; color: #e67700; }
+.identifier { background-color: #f5f0ff; color: #5f3dc4; }
+.comment { background-color: #f8f9fa; color: #868e96; font-style: italic; }
+.punctuation { background-color: #e6fcf5; color: #087f5b; }
+
+pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: 'Fira Code', 'Courier New', monospace;
+    line-height: 1.5;
+}
+
+.ast-node {
+    margin-left: 20px;
+    padding-left: 10px;
+    border-left: 2px solid #dee2e6;
+}
+
+.ast-node-type {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.ast-node-property {
+    color: var(--dark-color);
+    margin-left: 10px;
+}
+
+.status-bar {
+    background-color: var(--dark-color);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.error {
+    color: var(--warning-color);
+}
